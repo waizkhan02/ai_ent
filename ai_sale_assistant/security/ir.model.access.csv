@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_sale_assistant_thread,ai_sale_assistant_thread,model_ai_sale_assistant_thread,base.group_user,1,1,1,1
+access_ai_sale_assistant_message,ai_sale_assistant_message,model_ai_sale_assistant_message,base.group_user,1,1,1,1

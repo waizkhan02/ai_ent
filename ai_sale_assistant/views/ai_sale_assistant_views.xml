@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ai_sale_assistant_thread_view_form" model="ir.ui.view">
+        <field name="name">ai.sale.assistant.thread.view.form</field>
+        <field name="model">ai.sale.assistant.thread</field>
+        <field name="arch" type="xml">
+            <form string="AI Assistant" create="false" delete="false" edit="false">
+                <widget name="ai_chat_widget"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_ai_sale_assistant_server" model="ir.actions.server">
+        <field name="name">AI Assistant</field>
+        <field name="model_id" ref="model_ai_sale_assistant_thread"/>
+        <field name="state">code</field>
+        <field name="code">
+thread = env['ai.sale.assistant.thread'].search([('user_id', '=', env.user.id)], limit=1)
+if not thread:
+    thread = env['ai.sale.assistant.thread'].create({'name': 'AI Sales Chat'})
+action = {
+    'type': 'ir.actions.act_window',
+    'name': 'AI Assistant',
+    'res_model': 'ai.sale.assistant.thread',
+    'res_id': thread.id,
+    'view_mode': 'form',
+    'target': 'current',
+}
+        </field>
+    </record>
+
+    <menuitem id="menu_ai_sale_assistant"
+              name="AI Assistant"
+              action="action_ai_sale_assistant_server"
+              parent="sale.menu_sale_report"
+              sequence="100"/>
+</odoo>
